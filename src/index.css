@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Outfit", sans-serif;
+    --color-slate-50: #f8fafc;
+    --color-slate-900: #0f172a;
+}
+
+/* 
+  If we are using Tailwind v4, we use standard CSS variables or just classes.
+  The @apply issue happens if generated utilities aren't found.
+  Let's use standard CSS for the slider to be safe.
+*/
+
+body {
+    font-family: "Outfit", sans-serif;
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Range Slider Styling */
+.range-slider {
+    width: 100%;
+    height: 0.5rem;
+    /* h-2 */
+    background-color: #e2e8f0;
+    /* bg-slate-200 */
+    border-radius: 0.5rem;
+    /* rounded-lg */
+    appearance: none;
+    cursor: pointer;
+}
+
+.range-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    /* w-6 */
+    height: 1.5rem;
+    /* h-6 */
+    background-color: #4f46e5;
+    /* bg-indigo-600 */
+    border-radius: 9999px;
+    /* rounded-full */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 4px solid white;
+    transition: transform 0.2s;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    background-color: #4338ca;
+    /* bg-indigo-700 */
+}
